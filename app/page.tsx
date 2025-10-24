@@ -9,12 +9,14 @@ import ExpenseList from '@/components/ExpenseList';
 import SummaryCards from '@/components/SummaryCards';
 import ExpenseChart from '@/components/ExpenseChart';
 import ExpenseFiltersComponent from '@/components/ExpenseFilters';
+import ExportCenter from '@/components/ExportCenter';
 
 export default function Home() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [showExportCenter, setShowExportCenter] = useState(false);
 
   const [filters, setFilters] = useState<ExpenseFilters>({
     dateRange: { startDate: null, endDate: null },
@@ -130,18 +132,29 @@ export default function Home() {
                 Manage your personal finances with ease
               </p>
             </div>
-            <button
-              onClick={() => {
-                setShowForm(!showForm);
-                setEditingExpense(null);
-              }}
-              className="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-            >
-              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-              {showForm ? 'Cancel' : 'Add Expense'}
-            </button>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowExportCenter(true)}
+                className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 hover:from-purple-700 hover:via-blue-700 hover:to-cyan-700 text-white font-medium rounded-lg transition-all shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2"
+              >
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                </svg>
+                Export Center
+              </button>
+              <button
+                onClick={() => {
+                  setShowForm(!showForm);
+                  setEditingExpense(null);
+                }}
+                className="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+              >
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+                {showForm ? 'Cancel' : 'Add Expense'}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -197,6 +210,13 @@ export default function Home() {
           </p>
         </div>
       </footer>
+
+      {/* Export Center Modal */}
+      <ExportCenter
+        isOpen={showExportCenter}
+        onClose={() => setShowExportCenter(false)}
+        expenses={expenses}
+      />
     </div>
   );
 }
