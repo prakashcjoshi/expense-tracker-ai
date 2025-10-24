@@ -78,11 +78,11 @@ export function exportToCSV(expenses: Expense[]): string {
     return 'No data to export';
   }
 
-  const headers = ['Date', 'Amount', 'Category', 'Description'];
+  const headers = ['Date', 'Category', 'Amount', 'Description'];
   const rows = expenses.map(expense => [
     expense.date,
-    expense.amount.toString(),
     expense.category,
+    expense.amount.toString(),
     `"${expense.description.replace(/"/g, '""')}"`, // Escape quotes in description
   ]);
 
